@@ -1,0 +1,148 @@
+name: Build clients
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: Desktop · ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: ps3rp-linux/avalonia
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake pkg-config libsdl2-dev libssl-dev libavcodec-dev libavutil-dev libswscale-dev libswresample-dev
+      - name: Install macOS dependencies
+        if: runner.os == 'macOS'
+        run: brew install pkgconf sdl2 openssl@3 ffmpeg
+      - uses: msys2/setup-msys2@v2
+        if: runner.os == 'Windows'
+        with:
+          msystem: UCRT64
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-sdl2-compat mingw-w64-ucrt-x86_64-openssl
+            mingw-w64-ucrt-x86_64-ffmpeg
+      - name: Build native library on Linux and macOS
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            export PKG_CONFIG_PATH="$(brew --prefix openssl@3)/lib/pkgconfig:${PKG_CONFIG_PATH:-}"
+            export OPENSSL_ROOT_DIR="$(brew --prefix openssl@3)"
+          fi
+          cmake -S Native -B build/desktop -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/desktop --parallel
+          cmake --install build/desktop --prefix "$PWD/build/native"
+      - name: Build native library on Windows
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: |
+          cmake -G Ninja -S Native -B build/desktop -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/desktop --parallel
+          cmake --install build/desktop --prefix "$(cygpath -am "$PWD/build/native")"
+      - name: Build Avalonia client
+        shell: bash
+        run: dotnet build Desktop/Desktop.csproj -c Release -p:PremoNativeDir=../build/native
+
+  android:
+    name: Android · ARM64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: ps3rp-linux/avalonia
+    env:
+      NDK_VERSION: 28.2.13676358
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install SDK components and workload
+        shell: bash
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'platforms;android-34' 'build-tools;34.0.0' "ndk;$NDK_VERSION"
+          dotnet workload restore Android/Android.csproj
+      - name: Build native libraries for Android
+        shell: bash
+        run: |
+          export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION"
+          scripts/build-android-native.sh arm64-v8a
+      - name: Build and verify signed APK
+        shell: bash
+        run: |
+          dotnet build Android/Android.csproj -c Debug -p:AndroidPackageFormats=apk \
+            -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME"
+          shopt -s nullglob
+          packages=(Android/bin/Debug/net8.0-android/android-arm64/*-Signed.apk)
+          if [[ ${#packages[@]} -ne 1 ]]; then
+            printf 'Expected one signed APK, found %s\n' "${#packages[@]}" >&2
+            exit 1
+          fi
+          apk=${packages[0]}
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify "$apk"
+          for library in ps3rp_native avcodec avutil swscale swresample; do
+            unzip -tq "$apk" "lib/arm64-v8a/lib$library.so"
+          done
+          mkdir -p build/dist
+          cp "$apk" build/dist/ps3rp-android-arm64-debug.apk
+          cp build/android-sources/ffmpeg-8.1.1.tar.xz build/android-sources/openssl-3.6.2.tar.gz build/dist/
+          cp -r build/android-sources/notices build/dist/
+          (
+            cd build/dist
+            sha256sum ps3rp-android-arm64-debug.apk > SHA256SUMS
+            zip -qr third-party-notices.zip notices
+          )
+          rm -r build/dist/notices
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ps3rp-android-arm64
+          path: ps3rp-linux/avalonia/build/dist/
+          if-no-files-found: error
+
+  release:
+    name: Publish APK to GitHub Releases
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: [desktop, android]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ps3rp-android-arm64
+          path: dist
+      - name: Create prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+            --title "PS3 Remote Play $RELEASE_TAG" \
+            --notes "ARM64 debug APK for testing. Uses FFmpeg (LGPL-2.1-or-later) and OpenSSL (Apache-2.0). The dependency source archives and notices are attached."

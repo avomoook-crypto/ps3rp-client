@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <ApplicationId>org.ps3remote.client</ApplicationId>
+    <ApplicationTitle>PS3 Remote Play</ApplicationTitle>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">android-arm64</RuntimeIdentifier>
+    <PremoAndroidLibs Condition="'$(PremoAndroidLibs)' == ''">$(MSBuildProjectDirectory)/../android-libs</PremoAndroidLibs>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Client/Client.csproj" />
+    <PackageReference Include="Avalonia.Android" Version="11.3.7" />
+    <AndroidAsset Include="../build/android-sources/notices/*.txt" Link="notices/%(Filename)%(Extension)" />
+    <AndroidNativeLibrary Include="$(PremoAndroidLibs)/arm64-v8a/*.so" Abi="arm64-v8a" Condition="'$(RuntimeIdentifier)' == 'android-arm64'" />
+    <AndroidNativeLibrary Include="$(PremoAndroidLibs)/x86_64/*.so" Abi="x86_64" Condition="'$(RuntimeIdentifier)' == 'android-x64'" />
+  </ItemGroup>
+  <Target Name="RequirePremoNativeLibraries" BeforeTargets="PrepareForBuild"
+          Condition="'$(DesignTimeBuild)' != 'true' And '$(IsCrossTargetingBuild)' != 'true'">
+    <Error Condition="'$(RuntimeIdentifier)' != 'android-arm64' And '$(RuntimeIdentifier)' != 'android-x64'"
+           Text="Choose android-arm64 or android-x64 for the PREMO client." />
+    <Error Condition="'$(RuntimeIdentifier)' == 'android-arm64' And !Exists('$(PremoAndroidLibs)/arm64-v8a/libps3rp_native.so')"
+           Text="Build the PREMO native libraries for arm64-v8a. See ../README.md." />
+    <Error Condition="'$(RuntimeIdentifier)' == 'android-x64' And !Exists('$(PremoAndroidLibs)/x86_64/libps3rp_native.so')"
+           Text="Build the PREMO native libraries for x86_64. See ../README.md." />
+  </Target>
+</Project>

@@ -1,0 +1,279 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Play" xml:space="preserve">
+    <value>Игра</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Input" xml:space="preserve">
+    <value>Управление</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Язык интерфейса</value>
+  </data>
+  <data name="SystemLanguage" xml:space="preserve">
+    <value>Язык системы</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Интерфейс</value>
+  </data>
+  <data name="SettingsLoadError" xml:space="preserve">
+    <value>Не удалось загрузить настройки. {0}</value>
+  </data>
+  <data name="WaitingForVideo" xml:space="preserve">
+    <value>Ожидание видеопотока</value>
+  </data>
+  <data name="WaitingForVideoHint" xml:space="preserve">
+    <value>Подключение и запуск потока могут занять несколько секунд.</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Добавьте консоль</value>
+  </data>
+  <data name="LocalConsole" xml:space="preserve">
+    <value>PS3 в локальной сети</value>
+  </data>
+  <data name="Disconnect" xml:space="preserve">
+    <value>Отключиться</value>
+  </data>
+  <data name="SetUpConnection" xml:space="preserve">
+    <value>Настроить подключение</value>
+  </data>
+  <data name="Connect" xml:space="preserve">
+    <value>Подключиться</value>
+  </data>
+  <data name="LeaveFullScreen" xml:space="preserve">
+    <value>Выйти из полноэкранного</value>
+  </data>
+  <data name="FullScreen" xml:space="preserve">
+    <value>На весь экран</value>
+  </data>
+  <data name="RemotePlay" xml:space="preserve">
+    <value>Дистанционное воспроизведение</value>
+  </data>
+  <data name="ImportAndDiscover" xml:space="preserve">
+    <value>Импортируйте профиль сопряжения и укажите, где искать PS3.</value>
+  </data>
+  <data name="StartRemotePlay" xml:space="preserve">
+    <value>Откройте «Сеть → Дистанционное воспроизведение» на PS3 и подключитесь.</value>
+  </data>
+  <data name="EnableAudio" xml:space="preserve">
+    <value>Воспроизводить звук</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="StreamFieldsRequired" xml:space="preserve">
+    <value>Заполните все параметры трансляции.</value>
+  </data>
+  <data name="SettingsSaved" xml:space="preserve">
+    <value>Настройки сохранены.</value>
+  </data>
+  <data name="OpenWizard" xml:space="preserve">
+    <value>Открыть мастер</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>Подключение</value>
+  </data>
+  <data name="ProfileLoaded" xml:space="preserve">
+    <value>Профиль загружен · порт {0}</value>
+  </data>
+  <data name="NoProfile" xml:space="preserve">
+    <value>Профиль сопряжения ещё не загружен.</value>
+  </data>
+  <data name="Stream" xml:space="preserve">
+    <value>Трансляция</value>
+  </data>
+  <data name="Resolution" xml:space="preserve">
+    <value>Запрашиваемое разрешение</value>
+  </data>
+  <data name="Bitrate" xml:space="preserve">
+    <value>Битрейт, бит/с (0 — автоматически)</value>
+  </data>
+  <data name="StartupDelay" xml:space="preserve">
+    <value>Задержка запуска, с</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Обновление сеанса, с (0 — автоматически)</value>
+  </data>
+  <data name="DeadZone" xml:space="preserve">
+    <value>Мёртвая зона стиков, %</value>
+  </data>
+  <data name="ChooseFile" xml:space="preserve">
+    <value>Выбрать файл профиля</value>
+  </data>
+  <data name="FilePickerUnavailable" xml:space="preserve">
+    <value>Выбор файла недоступен.</value>
+  </data>
+  <data name="PickerTitle" xml:space="preserve">
+    <value>Профиль ps3rp-linux</value>
+  </data>
+  <data name="ProfileTooLarge" xml:space="preserve">
+    <value>Файл профиля слишком большой.</value>
+  </data>
+  <data name="ImportFailed" xml:space="preserve">
+    <value>Импорт профиля не удался. {0}</value>
+  </data>
+  <data name="UseProfile" xml:space="preserve">
+    <value>Использовать текущий профиль</value>
+  </data>
+  <data name="Wizard" xml:space="preserve">
+    <value>Мастер подключения</value>
+  </data>
+  <data name="WizardProfile" xml:space="preserve">
+    <value>1. Профиль сопряжения</value>
+  </data>
+  <data name="WizardProfileHint" xml:space="preserve">
+    <value>Выберите файл config существующего клиента ps3rp-linux для устройства, уже сопряжённого с вашей PS3.</value>
+  </data>
+  <data name="AddressExample" xml:space="preserve">
+    <value>Например, 192.168.1.20</value>
+  </data>
+  <data name="FindConsole" xml:space="preserve">
+    <value>Найти PS3</value>
+  </data>
+  <data name="SaveProfile" xml:space="preserve">
+    <value>Сохранить профиль</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="InvalidAddress" xml:space="preserve">
+    <value>Введите IPv4-адрес PS3 или оставьте поле пустым для автоматического поиска.</value>
+  </data>
+  <data name="InvalidPort" xml:space="preserve">
+    <value>Укажите порт от 1 до 65535.</value>
+  </data>
+  <data name="FindingConsole" xml:space="preserve">
+    <value>Поиск PS3…</value>
+  </data>
+  <data name="ConsoleFound" xml:space="preserve">
+    <value>PS3 найдена по адресу {0}.</value>
+  </data>
+  <data name="ProfileSaved" xml:space="preserve">
+    <value>Профиль сохранён.</value>
+  </data>
+  <data name="WizardAddress" xml:space="preserve">
+    <value>2. Адрес PS3</value>
+  </data>
+  <data name="WizardAddressHint" xml:space="preserve">
+    <value>Откройте дистанционное воспроизведение на консоли. Можно найти PS3 в локальной сети или указать её адрес вручную.</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>IPv4-адрес</value>
+  </data>
+  <data name="Port" xml:space="preserve">
+    <value>Порт</value>
+  </data>
+  <data name="BindingHint" xml:space="preserve">
+    <value>Выберите назначение и нажмите клавишу или кнопку геймпада.</value>
+  </data>
+  <data name="CancelBinding" xml:space="preserve">
+    <value>Отменить захват</value>
+  </data>
+  <data name="ResetBindings" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
+  <data name="Keyboard" xml:space="preserve">
+    <value>Клавиатура</value>
+  </data>
+  <data name="Gamepad" xml:space="preserve">
+    <value>Геймпад</value>
+  </data>
+  <data name="Bindings" xml:space="preserve">
+    <value>Назначения</value>
+  </data>
+  <data name="Bind" xml:space="preserve">
+    <value>Назначить</value>
+  </data>
+  <data name="CaptureGamepad" xml:space="preserve">
+    <value>Нажмите кнопку геймпада для {0}.</value>
+  </data>
+  <data name="CaptureKey" xml:space="preserve">
+    <value>Нажмите клавишу для {0}.</value>
+  </data>
+  <data name="RemoveBinding" xml:space="preserve">
+    <value>Удалить назначение</value>
+  </data>
+  <data name="GamepadError" xml:space="preserve">
+    <value>Геймпад недоступен · {0}</value>
+  </data>
+  <data name="GamepadConnected" xml:space="preserve">
+    <value>Геймпад · {0}</value>
+  </data>
+  <data name="GamepadDisconnected" xml:space="preserve">
+    <value>Геймпад не подключён</value>
+  </data>
+  <data name="SettingsSaveError" xml:space="preserve">
+    <value>Не удалось сохранить настройки. {0}</value>
+  </data>
+  <data name="InvalidProfilePort" xml:space="preserve">
+    <value>В профиле указан неверный порт.</value>
+  </data>
+  <data name="IncompleteProfile" xml:space="preserve">
+    <value>В файле нет полного профиля сопряжения ps3rp-linux.</value>
+  </data>
+  <data name="EmptyPreferences" xml:space="preserve">
+    <value>Файл настроек пуст.</value>
+  </data>
+  <data name="InvalidPreferences" xml:space="preserve">
+    <value>Файл настроек содержит неверные значения.</value>
+  </data>
+  <data name="Disconnecting" xml:space="preserve">
+    <value>Отключение…</value>
+  </data>
+  <data name="Reconnecting" xml:space="preserve">
+    <value>Переподключение… ({0}/3)</value>
+  </data>
+  <data name="Connecting" xml:space="preserve">
+    <value>Подключение к PS3…</value>
+  </data>
+  <data name="AudioError" xml:space="preserve">
+    <value>Звук недоступен ({0})</value>
+  </data>
+  <data name="ConsoleEnded" xml:space="preserve">
+    <value>PS3 завершила дистанционное воспроизведение.</value>
+  </data>
+  <data name="ConnectionLost" xml:space="preserve">
+    <value>Соединение прервано. {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>Сеанс завершён.</value>
+  </data>
+  <data name="FrameError" xml:space="preserve">
+    <value>Не удалось отобразить кадр.</value>
+  </data>
+  <data name="ControlsLost" xml:space="preserve">
+    <value>Связь с каналом управления прервана. {0}</value>
+  </data>
+  <data name="NativeUnavailable" xml:space="preserve">
+    <value>Не удалось загрузить нативную библиотеку PS3 Remote Play или её зависимости.</value>
+  </data>
+  <data name="ConsoleNoAnswer" xml:space="preserve">
+    <value>PS3 не ответила. Откройте «Сеть → Дистанционное воспроизведение» на консоли.</value>
+  </data>
+  <data name="InvalidPairing" xml:space="preserve">
+    <value>Некорректный профиль сопряжения.</value>
+  </data>
+  <data name="StreamRefresh" xml:space="preserve">
+    <value>Обновление видеопотока</value>
+  </data>
+  <data name="StreamRestore" xml:space="preserve">
+    <value>PS3 запросила восстановление потока.</value>
+  </data>
+  <data name="UnsupportedAndroidAudio" xml:space="preserve">
+    <value>Android не поддерживает вывод PCM 48 кГц.</value>
+  </data>
+</root>

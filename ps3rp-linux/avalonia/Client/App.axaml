@@ -1,0 +1,32 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ps3Remote.App" RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme />
+    <Style Selector="Window">
+      <Setter Property="Background" Value="#14161B" />
+    </Style>
+    <Style Selector="UserControl">
+      <Setter Property="Background" Value="#14161B" />
+      <Setter Property="Foreground" Value="#F1F2F4" />
+      <Setter Property="FontSize" Value="15" />
+    </Style>
+    <Style Selector="Button">
+      <Setter Property="Padding" Value="14,9" />
+      <Setter Property="MinHeight" Value="40" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#F7BA73" />
+      <Setter Property="Foreground" Value="#23201D" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#FFD49F" />
+      <Setter Property="Foreground" Value="#23201D" />
+    </Style>
+    <Style Selector="Button.selected">
+      <Setter Property="Background" Value="#343339" />
+      <Setter Property="Foreground" Value="#FFD49F" />
+    </Style>
+  </Application.Styles>
+</Application>

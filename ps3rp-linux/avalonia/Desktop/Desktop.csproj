@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Ps3Remote</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Client/Client.csproj" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.7" />
+    <!-- Use the patched D-Bus protocol package on the branch Avalonia 11.3.7 depends on. -->
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
+    <Content Include="$(PremoNativeDir)/*" Condition="'$(PremoNativeDir)' != ''"
+             Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

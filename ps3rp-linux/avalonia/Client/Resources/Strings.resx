@@ -1,0 +1,279 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="Play" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Input" xml:space="preserve">
+    <value>Controls</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Interface language</value>
+  </data>
+  <data name="SystemLanguage" xml:space="preserve">
+    <value>System language</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Interface</value>
+  </data>
+  <data name="SettingsLoadError" xml:space="preserve">
+    <value>Could not load settings. {0}</value>
+  </data>
+  <data name="WaitingForVideo" xml:space="preserve">
+    <value>Waiting for video</value>
+  </data>
+  <data name="WaitingForVideoHint" xml:space="preserve">
+    <value>Connecting and starting the stream can take a few seconds.</value>
+  </data>
+  <data name="AddConsole" xml:space="preserve">
+    <value>Add a console</value>
+  </data>
+  <data name="LocalConsole" xml:space="preserve">
+    <value>PS3 on the local network</value>
+  </data>
+  <data name="Disconnect" xml:space="preserve">
+    <value>Disconnect</value>
+  </data>
+  <data name="SetUpConnection" xml:space="preserve">
+    <value>Set up connection</value>
+  </data>
+  <data name="Connect" xml:space="preserve">
+    <value>Connect</value>
+  </data>
+  <data name="LeaveFullScreen" xml:space="preserve">
+    <value>Exit full screen</value>
+  </data>
+  <data name="FullScreen" xml:space="preserve">
+    <value>Full screen</value>
+  </data>
+  <data name="RemotePlay" xml:space="preserve">
+    <value>Remote Play</value>
+  </data>
+  <data name="ImportAndDiscover" xml:space="preserve">
+    <value>Import a pairing profile and choose how to find your PS3.</value>
+  </data>
+  <data name="StartRemotePlay" xml:space="preserve">
+    <value>Open Network → Remote Play on your PS3, then connect.</value>
+  </data>
+  <data name="EnableAudio" xml:space="preserve">
+    <value>Play audio</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="StreamFieldsRequired" xml:space="preserve">
+    <value>Fill in all stream settings.</value>
+  </data>
+  <data name="SettingsSaved" xml:space="preserve">
+    <value>Settings saved.</value>
+  </data>
+  <data name="OpenWizard" xml:space="preserve">
+    <value>Open setup wizard</value>
+  </data>
+  <data name="Connection" xml:space="preserve">
+    <value>Connection</value>
+  </data>
+  <data name="ProfileLoaded" xml:space="preserve">
+    <value>Profile loaded · port {0}</value>
+  </data>
+  <data name="NoProfile" xml:space="preserve">
+    <value>No pairing profile loaded.</value>
+  </data>
+  <data name="Stream" xml:space="preserve">
+    <value>Streaming</value>
+  </data>
+  <data name="Resolution" xml:space="preserve">
+    <value>Requested resolution</value>
+  </data>
+  <data name="Bitrate" xml:space="preserve">
+    <value>Bitrate in bps (0 for automatic)</value>
+  </data>
+  <data name="StartupDelay" xml:space="preserve">
+    <value>Startup delay in seconds</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Session refresh in seconds (0 for automatic)</value>
+  </data>
+  <data name="DeadZone" xml:space="preserve">
+    <value>Stick dead zone (%)</value>
+  </data>
+  <data name="ChooseFile" xml:space="preserve">
+    <value>Choose profile file</value>
+  </data>
+  <data name="FilePickerUnavailable" xml:space="preserve">
+    <value>The file picker is unavailable.</value>
+  </data>
+  <data name="PickerTitle" xml:space="preserve">
+    <value>ps3rp-linux profile</value>
+  </data>
+  <data name="ProfileTooLarge" xml:space="preserve">
+    <value>The profile file is too large.</value>
+  </data>
+  <data name="ImportFailed" xml:space="preserve">
+    <value>Could not import the profile. {0}</value>
+  </data>
+  <data name="UseProfile" xml:space="preserve">
+    <value>Use current profile</value>
+  </data>
+  <data name="Wizard" xml:space="preserve">
+    <value>Connection setup</value>
+  </data>
+  <data name="WizardProfile" xml:space="preserve">
+    <value>1. Pairing profile</value>
+  </data>
+  <data name="WizardProfileHint" xml:space="preserve">
+    <value>Choose the config file from ps3rp-linux for a device already paired with your PS3.</value>
+  </data>
+  <data name="AddressExample" xml:space="preserve">
+    <value>For example, 192.168.1.20</value>
+  </data>
+  <data name="FindConsole" xml:space="preserve">
+    <value>Find PS3</value>
+  </data>
+  <data name="SaveProfile" xml:space="preserve">
+    <value>Save profile</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="InvalidAddress" xml:space="preserve">
+    <value>Enter the PS3 IPv4 address or leave this field blank for discovery.</value>
+  </data>
+  <data name="InvalidPort" xml:space="preserve">
+    <value>Enter a port from 1 to 65535.</value>
+  </data>
+  <data name="FindingConsole" xml:space="preserve">
+    <value>Looking for PS3…</value>
+  </data>
+  <data name="ConsoleFound" xml:space="preserve">
+    <value>PS3 found at {0}.</value>
+  </data>
+  <data name="ProfileSaved" xml:space="preserve">
+    <value>Profile saved.</value>
+  </data>
+  <data name="WizardAddress" xml:space="preserve">
+    <value>2. PS3 address</value>
+  </data>
+  <data name="WizardAddressHint" xml:space="preserve">
+    <value>Open Remote Play on the console. Find the PS3 on the local network or enter its address.</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>IPv4 address</value>
+  </data>
+  <data name="Port" xml:space="preserve">
+    <value>Port</value>
+  </data>
+  <data name="BindingHint" xml:space="preserve">
+    <value>Select a binding and press a key or a gamepad button.</value>
+  </data>
+  <data name="CancelBinding" xml:space="preserve">
+    <value>Cancel remapping</value>
+  </data>
+  <data name="ResetBindings" xml:space="preserve">
+    <value>Reset defaults</value>
+  </data>
+  <data name="Keyboard" xml:space="preserve">
+    <value>Keyboard</value>
+  </data>
+  <data name="Gamepad" xml:space="preserve">
+    <value>Gamepad</value>
+  </data>
+  <data name="Bindings" xml:space="preserve">
+    <value>Bindings</value>
+  </data>
+  <data name="Bind" xml:space="preserve">
+    <value>Assign</value>
+  </data>
+  <data name="CaptureGamepad" xml:space="preserve">
+    <value>Press a gamepad button for {0}.</value>
+  </data>
+  <data name="CaptureKey" xml:space="preserve">
+    <value>Press a key for {0}.</value>
+  </data>
+  <data name="RemoveBinding" xml:space="preserve">
+    <value>Remove binding</value>
+  </data>
+  <data name="GamepadError" xml:space="preserve">
+    <value>Gamepad unavailable · {0}</value>
+  </data>
+  <data name="GamepadConnected" xml:space="preserve">
+    <value>Gamepad · {0}</value>
+  </data>
+  <data name="GamepadDisconnected" xml:space="preserve">
+    <value>No gamepad connected</value>
+  </data>
+  <data name="SettingsSaveError" xml:space="preserve">
+    <value>Could not save settings. {0}</value>
+  </data>
+  <data name="InvalidProfilePort" xml:space="preserve">
+    <value>The profile contains an invalid port.</value>
+  </data>
+  <data name="IncompleteProfile" xml:space="preserve">
+    <value>The file does not contain a complete ps3rp-linux pairing profile.</value>
+  </data>
+  <data name="EmptyPreferences" xml:space="preserve">
+    <value>The settings file is empty.</value>
+  </data>
+  <data name="InvalidPreferences" xml:space="preserve">
+    <value>The settings file contains invalid values.</value>
+  </data>
+  <data name="Disconnecting" xml:space="preserve">
+    <value>Disconnecting…</value>
+  </data>
+  <data name="Reconnecting" xml:space="preserve">
+    <value>Reconnecting… ({0}/3)</value>
+  </data>
+  <data name="Connecting" xml:space="preserve">
+    <value>Connecting to PS3…</value>
+  </data>
+  <data name="AudioError" xml:space="preserve">
+    <value>Audio unavailable ({0})</value>
+  </data>
+  <data name="ConsoleEnded" xml:space="preserve">
+    <value>The PS3 ended the Remote Play session.</value>
+  </data>
+  <data name="ConnectionLost" xml:space="preserve">
+    <value>Connection lost. {0}</value>
+  </data>
+  <data name="SessionEnded" xml:space="preserve">
+    <value>Session ended.</value>
+  </data>
+  <data name="FrameError" xml:space="preserve">
+    <value>Could not display the video frame.</value>
+  </data>
+  <data name="ControlsLost" xml:space="preserve">
+    <value>Controller connection interrupted. {0}</value>
+  </data>
+  <data name="NativeUnavailable" xml:space="preserve">
+    <value>Could not load the PS3 Remote Play native library or its dependencies.</value>
+  </data>
+  <data name="ConsoleNoAnswer" xml:space="preserve">
+    <value>The PS3 did not respond. Open Network → Remote Play on the console.</value>
+  </data>
+  <data name="InvalidPairing" xml:space="preserve">
+    <value>Invalid pairing profile.</value>
+  </data>
+  <data name="StreamRefresh" xml:space="preserve">
+    <value>Refreshing the video stream</value>
+  </data>
+  <data name="StreamRestore" xml:space="preserve">
+    <value>The PS3 requested that the stream be restored.</value>
+  </data>
+  <data name="UnsupportedAndroidAudio" xml:space="preserve">
+    <value>Android does not support 48 kHz PCM playback.</value>
+  </data>
+</root>
