@@ -99,8 +99,7 @@ jobs:
         run: |
           dotnet build Android/Android.csproj -c Debug -p:AndroidPackageFormats=apk \
             -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME"
-          shopt -s nullglob
-          packages=(Android/bin/Debug/net8.0-android/android-arm64/*-Signed.apk)
+          mapfile -d '' -t packages < <(find Android/bin/Debug/net8.0-android -name '*-Signed.apk' -type f -print0)
           if [[ ${#packages[@]} -ne 1 ]]; then
             printf 'Expected one signed APK, found %s\n' "${#packages[@]}" >&2
             exit 1
