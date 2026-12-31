@@ -152,12 +152,12 @@ jobs:
           dotnet build Android/Android.csproj -c Debug -r android-arm -p:AndroidPackageFormats=apk \
             -p:AndroidSdkDirectory="$ANDROID_HOME" -p:JavaSdkDirectory="$JAVA_HOME"
           mapfile -d '' -t packages < <(find Android/bin/Debug/net8.0-android/android-arm -name '*-Signed.apk' -type f -print0)
-          if [[ \${#packages[@]} -ne 1 ]]; then
-            printf 'Expected one signed ARMv7 APK, found %s\n' "\${#packages[@]}" >&2
+          if [[ ${#packages[@]} -ne 1 ]]; then
+            printf 'Expected one signed ARMv7 APK, found %s\n' "${#packages[@]}" >&2
             find Android/bin/Debug/net8.0-android -name '*.apk' -print
             exit 1
           fi
-          apk=\${packages[0]}
+          apk=${packages[0]}
           "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify "$apk"
           for library in ps3rp_native avcodec avutil swscale swresample; do
             unzip -tq "$apk" "lib/armeabi-v7a/lib$library.so"
