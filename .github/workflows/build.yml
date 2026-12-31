@@ -2,7 +2,7 @@ name: Build clients
 
 on:
   push:
-    branches: [main]
+    branches: [main, armv7-importer-review]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
