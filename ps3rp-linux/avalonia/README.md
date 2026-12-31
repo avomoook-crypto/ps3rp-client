@@ -104,3 +104,6 @@ Android-сборка использует [FFmpeg 8.1.1](https://ffmpeg.org/rele
 ### 32-bit ARMv7
 
 Build native libraries with `scripts/build-android-native.sh armeabi-v7a`, then build with `dotnet build Android/Android.csproj -c Debug -r android-arm -p:AndroidPackageFormats=apk`. The resulting APK must contain native libraries under `lib/armeabi-v7a/`.
+
+
+The ARMv7 Android package is built by the `android-armv7` GitHub Actions job and uploaded as the `ps3rp-android-armv7` artifact.
