@@ -5,6 +5,7 @@ client=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 : "${ANDROID_NDK_HOME:?Set ANDROID_NDK_HOME to your Android NDK directory}"
 abi=${1:-arm64-v8a}
 case "$abi" in
+    armeabi-v7a) arch=arm; target=armv7a-linux-androideabi; openssl_target=android-arm ;;
     arm64-v8a) arch=aarch64; target=aarch64-linux-android; openssl_target=android-arm64 ;;
     x86_64) arch=x86_64; target=x86_64-linux-android; openssl_target=android-x86_64 ;;
     *) printf 'Unsupported Android ABI: %s\n' "$abi" >&2; exit 2 ;;
