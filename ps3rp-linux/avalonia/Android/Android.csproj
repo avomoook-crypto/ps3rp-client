@@ -15,13 +15,16 @@
     <ProjectReference Include="../Client/Client.csproj" />
     <PackageReference Include="Avalonia.Android" Version="11.3.7" />
     <AndroidAsset Include="../build/android-sources/notices/*.txt" Link="notices/%(Filename)%(Extension)" />
+    <AndroidNativeLibrary Include="$(PremoAndroidLibs)/armeabi-v7a/*.so" Abi="armeabi-v7a" Condition="'$(RuntimeIdentifier)' == 'android-arm'" />
     <AndroidNativeLibrary Include="$(PremoAndroidLibs)/arm64-v8a/*.so" Abi="arm64-v8a" Condition="'$(RuntimeIdentifier)' == 'android-arm64'" />
     <AndroidNativeLibrary Include="$(PremoAndroidLibs)/x86_64/*.so" Abi="x86_64" Condition="'$(RuntimeIdentifier)' == 'android-x64'" />
   </ItemGroup>
   <Target Name="RequirePremoNativeLibraries" BeforeTargets="PrepareForBuild"
           Condition="'$(DesignTimeBuild)' != 'true' And '$(IsCrossTargetingBuild)' != 'true'">
-    <Error Condition="'$(RuntimeIdentifier)' != 'android-arm64' And '$(RuntimeIdentifier)' != 'android-x64'"
-           Text="Choose android-arm64 or android-x64 for the PREMO client." />
+    <Error Condition="'$(RuntimeIdentifier)' != 'android-arm' And '$(RuntimeIdentifier)' != 'android-arm64' And '$(RuntimeIdentifier)' != 'android-x64'"
+           Text="Choose android-arm, android-arm64, or android-x64 for the PREMO client." />
+    <Error Condition="'$(RuntimeIdentifier)' == 'android-arm' And !Exists('$(PremoAndroidLibs)/armeabi-v7a/libps3rp_native.so')"
+           Text="Build the PREMO native libraries for armeabi-v7a. See ../README.md." />
     <Error Condition="'$(RuntimeIdentifier)' == 'android-arm64' And !Exists('$(PremoAndroidLibs)/arm64-v8a/libps3rp_native.so')"
            Text="Build the PREMO native libraries for arm64-v8a. See ../README.md." />
     <Error Condition="'$(RuntimeIdentifier)' == 'android-x64' And !Exists('$(PremoAndroidLibs)/x86_64/libps3rp_native.so')"
